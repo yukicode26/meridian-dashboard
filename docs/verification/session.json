@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-01T20:04:42+00:00",
+  "finishedAt": "2026-12-01T20:31:12.295524+00:00",
+  "startedMelbourne": "2026-12-02T07:04:42+11:00",
+  "finishedMelbourne": "2026-12-02T07:31:12.295524+11:00",
+  "elapsedSeconds": 1590,
+  "activeCodingSeconds": null,
+  "priorPlanningSeconds": null,
+  "humanCorrectionRounds": 0,
+  "humanAcceptance": "approved",
+  "permissionPromptCount": null,
+  "commits": 0,
+  "pushes": 0,
+  "deployments": 0,
+  "previewUrl": "http://127.0.0.1:5174/",
+  "humanAcceptanceRecordedAt": "2026-12-01T21:14:43.820018+00:00",
+  "humanAcceptanceDateMelbourne": "2026-12-02",
+  "humanAcceptanceEvidence": "User: The final Meridian design and functionality are approved.",
+  "approvalDoesNotAuthorise": [
+    "dependency updates",
+    "commit",
+    "push",
+    "deployment"
+  ]
+}

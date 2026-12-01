@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-01T21:22:19.838397+00:00",
+  "node": "24.22.1",
+  "eslint": "10.15.0",
+  "crossSpawnParentRange": "^7.0.6",
+  "patchedMinimum": "7.1.0",
+  "resolvedVersion": "7.1.2",
+  "resolvedEngine": ">=8",
+  "rangeAndSpawnSmoke": "passed",
+  "latestStorybook10": {
+    "version": "10.6.10",
+    "dependencies": {
+      "resolve": "^1.22.8",
+      "empathic": "^2.0.0",
+      "magic-string": "^1.1.0",
+      "react-docgen": "^8.0.2",
+      "tsconfig-paths": "^4.2.0",
+      "@storybook/react": "10.6.10",
+      "@rollup/pluginutils": "^5.0.2",
+      "@storybook/builder-vite": "10.6.10",
+      "@joshwooding/vite-plugin-react-docgen-typescript": "^0.7.0"
+    },
+    "peerDependencies": {
+      "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0",
+      "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+      "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+      "storybook": "^10.6.10",
+      "typescript": ">= 4.9.x"
+    }
+  },
+  "latestWithinDocgen07": "0.7.0",
+  "docgen07GlobRange": "^13.0.1",
+  "latestGlob13": "13.0.7",
+  "glob13MinimatchRange": "^10.2.2",
+  "remainingPatchMinimums": {
+    "glob": "14.0.6",
+    "minimatch": "11.0.8"
+  },
+  "overridesAdded": false,
+  "sourceFilesChecked": 75,
+  "sourceChanges": [],
+  "packageJsonChanged": false,
+  "lockPackageEntriesChanged": [
+    "node_modules/cross-spawn"
+  ]
+}

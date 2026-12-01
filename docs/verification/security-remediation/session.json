@@ -1,0 +1,58 @@
+{
+  "startedAt": "2026-12-01T21:19:27.615044+00:00",
+  "scope": "targeted dependency security remediation",
+  "humanDesignApproval": "retained",
+  "commits": 0,
+  "pushes": 0,
+  "deployments": 0,
+  "finishedAt": "2026-12-01T21:22:34.052788+00:00",
+  "elapsedSeconds": 186,
+  "activeCodingSeconds": null,
+  "sourceFilesPreserved": 75,
+  "sourceChanges": [],
+  "packageJsonChanged": false,
+  "lockChanges": {
+    "cross-spawn": {
+      "from": "7.0.6",
+      "to": "7.1.2"
+    }
+  },
+  "dependencyTree": "valid",
+  "tests": {
+    "files": 28,
+    "passed": 109,
+    "durationSeconds": 12.31
+  },
+  "coverage": {
+    "testsPassed": 109,
+    "durationSeconds": 11.76,
+    "statements": 90.7,
+    "branches": 87.94,
+    "functions": 89.11,
+    "lines": 95.76
+  },
+  "browserAssertionsPassed": 66,
+  "audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 0,
+    "critical": 0,
+    "total": 2
+  },
+  "productionAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "humanSecurityApproval": "pending",
+  "existingVisualFunctionalApproval": "retained",
+  "qualityChecks": "all passed",
+  "remoteCI": "not run",
+  "windowsRuntime": "not tested",
+  "overrides": false,
+  "stagedFiles": []
+}

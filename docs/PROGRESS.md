@@ -1,301 +1,112 @@
-# Project progress
+# Meridian implementation progress
 
-## Current status
+## Current state
 
-**Phase 2 — Design System and Phase 3 — AI Development Workflow are complete. Phase 4 is in progress: Phase 4.1 is complete by user confirmation; Phase 4.2 is implemented, awaiting practical workflow validation.** This starter has 16 shared components, 68 Storybook stories, and 21 documentation pages. LandingPage demonstrates Container and Section with existing cards, an Accordion FAQ, and the local ContactForm demo. See the [roadmap](ROADMAP.md) for the full sequence.
+Approved Direction A — Meridian implemented. Technical plan approved; React Router addition authorised after compatibility checks. **Final human visual and functional approval received on 2 December 2026**, explicitly stated by the user: “The final Meridian design and functionality are approved.” No further design/function changes were requested. Local preview: **http://127.0.0.1:5174/**. No commit, push or deployment performed; those actions still require separate human approval.
 
-**Stack** — React, TypeScript, Vite, Tailwind CSS v4, and Storybook. ESLint checks source, and Vitest runs Storybook tests in Chromium through Playwright with V8 coverage.
+**Latest security result:** cross-spawn updated within its existing parent range to **7.1.2**; **0 critical/high, 2 moderate development findings, 0 production findings**. All required checks and 66 browser assertions passed again. Security remediation awaits human review; see the latest section below.
 
-**Phase 3.5 — Workflow Validation is complete as of 2026-11-28.** FORM & FIELD and AFTER SIGNAL passed their website trials. Independent automatic skill selection was verified in AFTER SIGNAL, and the user approved both designs. The [completion record](#completed-workflow-validation--2026-11-28) separates reported technical results, human acceptance and remaining limitations. Earlier pending statements below describe historical checkpoints.
+The original review pack is preserved byte-for-byte in `review/business-dashboard-review/`. Approved implementation decisions are in `IMPLEMENTATION_PLAN.md`. Inherited template history is archived in `review/template-progress.md` and `review/template-roadmap.md`; its historical results are not Meridian test results.
 
-## Shared components
+## Delivered
 
-The [public entry point](../src/components/index.ts) exports 16 components.
+- Blue/white/slate Meridian shell, matching dark theme, system preference default and saved theme; theme tokens reach confirmation portals.
+- Overview metrics, monthly SVG, collection ratio, overdue queue and exact semantic chart table. All derived from the same invoice records. Overview uses June–November 2026 issue cohorts; register and clients show all issue dates.
+- Invoice list, detail, draft creation, editing, explicit issue, draft-only deletion, confirmation and latest-deletion undo during the visit. Confirm reset and explicit form cancellation. Issued records cannot be deleted or returned to draft.
+- Search, status filter, stable typed sorting, 5/10/25 pagination, query normalisation and page clamping. URL reload/back/forward restore conditions.
+- Pure business model, validator, reducer/selectors and storage modules separated from React. Integer cents and calendar dates; partial receipts preserved and remaining balances drive overdue/outstanding values.
+- Versioned localStorage, strict snapshot validation, valid empty dataset support, memory fallback, visible read/write failures and explicit reset. Unreadable/unsupported snapshots are not silently overwritten. Fictional data only.
+- Read-only client list/detail, demo settings, useful empty/error states, route focus, field error focus, skip link and keyboard-operable tables/confirmations.
 
-- Actions and display — Button, Card, Badge, Alert
-- Form controls — Input, FormField, Checkbox, Textarea, Select, RadioGroup, Switch
-- Interactive components — Dialog, Tabs, Accordion
-- Layout — Container, Section
+## Reuse and scope
 
-Use the [component guide](component-guide.md) and Storybook Docs for selection rules and supported props.
+Reused through public exports: Button, Card, Badge, Alert, FormField (with its existing Input), Select, Dialog, Switch, Container. Shared component source/APIs, examples, showcase, original stories and base token definitions are unchanged (verified with Git diff).
 
-## Architecture decisions
+New feature-local UI: shell, register/filter/pagination, invoice pages, client/settings views, SVG/legend/exact data and feedback. Candidates are listed in `REUSABLE_CANDIDATES.md`; none promoted to the shared library. No shadcn/Radix, chart, form or table library added. React Router **8.5.3** is the only direct dependency addition. Node/React/types requirements checked against npm metadata and local versions; TypeScript, browser tests and production build confirm integration.
 
-- Compose shared primitives in feature code or `src/examples/`. Keep page layout and form submission logic outside shared components.
-- Keep native form behaviour. FormField wraps Input. Textarea and Select use explicit labels and descriptions, RadioGroup uses native radios, and Switch uses a checkbox with switch semantics.
-- Resolve colours through [semantic tokens](../README.md#design-tokens). Light and dark themes are scoped with `data-theme`. Storybook can preview either theme.
-- Keep stories, component documentation, and interaction checks next to their component. The [README](../README.md#testing) lists the verification commands.
-- Use `react-aria-components@1.22.1` for modal focus, tab selection, and stable disclosures. Its React and React DOM peer ranges include the installed 19.3.1 versions. Style its unstyled primitives with existing Tailwind v4 utilities. Dialog applies the trigger's theme scope to its portal. See the [component guide](component-guide.md#interactive-primitives).
-- Compose Section for vertical spacing and themed backgrounds with an explicit Container for width and side gutters. Keep the page grid and links in the example.
+Only this independent project was edited. ODD BEAN, the original my-design-system and other completed projects were not changed. An accidentally generated screenshot-only directory with URL-encoded spaces was removed with approved, narrowly scoped cleanup; correct screenshots live in this project.
 
-## Latest verified tests
+## Implementation verification — 2 December 2026, Melbourne
 
-The user supplied these Phase 2.6 results for the design system baseline. FORM & FIELD and AFTER SIGNAL trial results are recorded separately below; they do not replace this starter's baseline.
+These successful implementation runs are retained evidence, not reruns during the final documentation/audit review.
 
-| Check | Result |
-| --- | ---: |
-| Passing test files | 26 |
-| Passing tests | 68 |
-| Duration | 9.23 seconds |
-| Statement coverage | 96.99% |
-| Branch coverage | 92.24% |
-| Function coverage | 97.61% |
-| Line coverage | 98.30% |
-
-## Phase 2.5C checks
-
-- The user confirmed 25 passing files and 67 passing tests in 8.87 seconds, with 90.97% statement, 87.93% branch, 88.09% function, and 93.22% line coverage.
-- ESLint passed before and after the successful production and Storybook builds during implementation. Lint passed again at final review. A fresh production build was blocked by sandbox write permissions for the Vite cache.
-- The static Storybook build contains 67 stories and 21 documentation pages. The user confirmed that LandingPage displayed correctly without horizontal overflow at 320, 375, 768, 1,024, and 1,440px in both light and dark themes.
-
-## Vite config verification
-
-The Vite config now uses `import.meta.dirname` to locate `.storybook`. On Node.js 24.22.1, lint, the production build, and the Storybook build passed. The production build also passed with Vite's native config loader.
-
-## Phase 2.5B verification
-
-The user confirmed 22 passing files and 55 passing tests in 8.21 seconds, with 89.83% statement, 87.15% branch, 86.84% function, and 92.30% line coverage. The user also confirmed visual and interaction checks for Dialog, Tabs, and Accordion, including Dialog focus restoration.
-
-## Phase 2.6 verification
-
-- A clean `npm ci` passed in an isolated macOS directory. Node.js 24.22.1 passed lint before and after the builds, the TypeScript project check, the production build, and the Storybook build. The CI YAML was checked locally. The user confirmed that the GitHub Actions CI workflow passed.
-- The user confirmed that local browser verification passed. The earlier sandbox attempt was blocked when macOS denied `bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.<pid>` with `Permission denied (1100)`.
-- `npm audit` reported four moderate entries, all on the development path `@storybook/react-vite → @joshwooding/vite-plugin-react-docgen-typescript → glob → minimatch`. The production-only audit reported zero. npm reported no automatic fix. Update Storybook when its docgen dependency supports patched versions, then repeat both audits and rebuild Storybook. See the [glob advisory](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4) and [minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249).
-
-## Phase 3.1 and 3.2
-
-- Phase 3.1 is complete. The audit verified the Storybook 10.6.8 MCP server and four read-only calls over local HTTP. It also identified incorrect package-name imports in generated examples.
-- Phase 3.2 adds project-local Codex configuration for `docs-list`, `docs-show`, and `docs-show-story`. The Storybook startup script binds to loopback, and the manifest uses repository paths for component and example imports.
-- Lint, the manifest preset type check, and the Storybook build passed. The build contains 26 manifest entries with no imports from the unpublished package name. Four documentation calls passed over direct HTTP against a fresh local Storybook process. Codex 0.170.0 accepted the server URL and tool allowlist as explicit configuration values.
-- An earlier sandboxed app-server check could not open its SQLite state and reported the checkout as untrusted when started with temporary SQLite state.
-- The user confirmed that native Storybook MCP connected after restarting Codex while Storybook was running. All three documentation tools were available, and native component discovery and documentation checks passed. The cause of the initial connection failure is unconfirmed.
-
-### Storybook MCP startup and troubleshooting
-
-1. Start Storybook with `npm run storybook` and leave it running.
-2. Start a fresh Codex session from the repository root.
-3. Run `/mcp` and check that `storybook` is connected and lists `docs-list`, `docs-show`, and `docs-show-story`.
-
-If Storybook is running and its tools are missing, restart Codex and check `/mcp` again. See the [connection steps](../README.md#storybook-mcp).
-
-## Phase 3.3 verification
-
-The [website-builder skill](../.agents/skills/website-builder/SKILL.md) covers requirements, component discovery with an offline fallback, design, implementation, review, and verification. See the [README prompts](../README.md#website-builder-skill) for plan-only checks. The skill location, YAML front matter, and documentation links were checked locally against the Codex 0.172.0 setup and official guidance. An earlier fresh Codex app-server process exited with `Operation not permitted (os error 1)`; discovery and invocation were pending at that point. This earlier limitation is retained as a historical record.
-
-### Completed verification — 2026-11-27
-
-Phase 3.3 is complete based on the following user-confirmed results. These are recorded results, not fresh test runs during this documentation update.
-
-| Check | Result |
+| Check | Actual result |
 | --- | --- |
-| Repository-scoped website-builder skill created | Complete |
-| YAML front matter and skill location validated | Passed |
-| Skill discovery in a fresh Codex session | Passed |
-| Explicit skill invocation | Passed |
-| Automatic skill selection | Passed — tested in an existing session |
-| Native Storybook MCP integration | Passed |
-| Local documentation and source fallback | Passed — MCP unavailability simulated by instruction |
-| Out-of-scope task correctly avoided the skill | Passed |
+| Lint before builds | Passed |
+| TypeScript `npm exec --no -- tsc -b` | Passed |
+| `npm test` | **28 files, 109 tests passed**, 11.78s |
+| Existing tests retained | Original 26 story files / 68 tests unchanged; included in successful full run |
+| New logic tests | 30 passed in Node Vitest project |
+| New Meridian Storybook tests | 11 passed, including interactions and failing-on-violation a11y checks |
+| `npm run test:coverage` | **28 files, 109 tests passed**, 11.38s |
+| Coverage statements / branches / functions / lines | **90.70% / 87.94% / 89.11% / 95.76%** |
+| Pure domain `model.ts` coverage | 100% statements, 99.19% branches, 100% functions/lines |
+| `npm run build` | Passed; JS 368.35 kB, gzip 115.97 kB |
+| `npm run build-storybook` | Passed; inherited empty MDX pattern and large generated chunk warnings remain |
+| Lint after both final builds | Passed |
+| Browser verification script | **66 assertions passed**, zero page errors |
+| Responsive | 320, 375, 768, 1024, 1440px in both themes; overview, new form, invoice detail, clients and settings reflow verified |
+| Automated accessibility | axe at all 10 overview width/theme combinations, no violations; Meridian stories also enforce a11y |
+| Keyboard/focus | Skip link, visible outline, form error focus, sortable controls, confirmation Tab containment, Escape/cancel restoration, post-route focus verified |
+| Charts/themes | Exact-data alternative, meaningful SVG name/description, fixed period/units, readable scrolling chart labels, light/dark portal token parity verified |
+| End-to-end | Create -> reload -> edit -> issue -> totals/chart reconciliation; partial-payment validation; reset confirmation; URL/history; no matches/not found; corrupt data preserved |
+| Review pack preservation | `diff -rq` passed against original temporary pack |
+| Diff whitespace and shared-code preservation | Passed |
+| Actual CI workflow inspection | Coverage command runs both Vitest projects; Node 24, Chromium, type check, lint, both builds, final lint and report upload retained |
+| Remote GitHub Actions | **Not run**; no commit/push authorised |
+| Production dependency audit | Zero vulnerabilities |
+| Full dependency audit | Three inherited dev-path entries: cross-spawn critical (ESLint path), glob/minimatch moderate (Storybook docgen path). No automatic/unrelated updates applied |
 
-### Verification limitations
+Raw final command outputs, browser JSON and ten full-page screenshots are in `verification/`. Automated results were fresh during implementation; prior prototype checks are historical. Screenshot review checked representative layouts at every target width and both themes; this records the earlier agent review; subsequent human visual and functional acceptance is recorded above. Native MCP offered Docs only; preview/test tools were unavailable, so local Vitest/Playwright supplied verification.
 
-- The tests were planning-only; they did not create or modify application files.
-- Automatic selection was tested in an existing session, so automatic selection in a fresh session remains unverified.
-- MCP unavailability was simulated by instruction; recovery from an actual MCP outage remains unverified.
-- Actual website implementation and visual quality remain unverified.
-- End-to-end workflow validation is planned for Phase 3.5.
-- No application tests, builds, or CI checks were rerun for this documentation-only update. Earlier verification records remain unchanged.
+## Time and review accounting
 
-## Phase 3.4 Project Starter
+- Implementation session began **2026-12-01 20:04:42 UTC** (**2 Dec 07:04:42 Melbourne**). Finish is recorded in `verification/session.json`.
+- The recorded elapsed window includes implementation, approval waits, technical corrections, tests and documentation. Active coding time, prior planning time and human review time were not separately measured. Test durations above are not development time; no productivity claim is made.
+- Human creative direction: Meridian approved before implementation. Human design correction rounds during implementation: **0**. Final human visual/functional acceptance: **approved, 2 December 2026**.
+- Agent visual corrections: readable mobile chart labels and explicit scroll hints, initial-page focus appearance and small-screen title wrapping. These are not human correction rounds.
+- Permission requests: network/package metadata, authorised Router installation, dependency audit, localhost server/browser execution outside sandbox and cleanup of generated duplicate screenshots. Exact UI prompt count is unrecorded. No permission request changed product scope.
 
-### Preparation and audit — 2026-11-27
+## Technical failures and retries (separate from human corrections)
 
-- Added [project-starter.md](project-starter.md) with template creation, GitHub Desktop cloning, setup, local MCP/skill discovery, branding, content boundaries, verification, troubleshooting, and independent project history instructions. Added a concise README Quick Start and `.nvmrc` for Node 24.
-- Removed the fixed package name from `.storybook/manifest-imports.ts`: the adapter reads the current package name relative to its own file. Temporary-fixture assertion checks passed for both the original name and a renamed scoped package, covering shared components, Dialog imports, examples, tokens, unrelated imports and absent data. No shared component API or UI changed.
-- Audited AGENTS, README, roadmap, progress, component guide, package/lock files, ignore rules, project Codex settings, the website-builder skill, all GitHub Actions workflows (one CI file), application entry, Storybook, TypeScript and Vite configuration.
-- Tracked-file scans found no machine-specific home paths, absolute local imports, local dependency references or common credential patterns. Lockfile HTTP dependency URLs use the public npm registry. This was a source/pattern audit, not a full Git-history secret scan. Example email addresses are demo data; no secret values were printed.
-- Existing package/title/showcase names are intentional customisation points. The manifest's fixed-name coupling was the portability defect corrected. Unused starter CSS and assets are documented and retained; the showcase and all examples remain independent references for future website content.
-- Documented `src/website/` as the future feature boundary, created only when content exists. New websites should switch `src/main.tsx` to their own page while preserving the showcase and its regression story. Documented that current coverage excludes future website files and must be expanded when those are implemented.
-- MCP remains loopback-only with an exact port; alternate-port instructions update the clone's script and project-local URL together. CI uses Node 24, public dependencies, read-only permissions and `main` branch filters; new projects must review the branch filters. No dependencies, user-level settings, repository settings, commits, pushes or deployments were added or changed.
-- No root LICENSE file exists; the guide records the need to review redistribution and asset rights without choosing a licence on the owner's behalf.
+1. Sandboxed npm metadata lookup stalled; approved network retry succeeded. Dev server and browser test server initially failed with `listen EPERM`; approved outside-sandbox execution succeeded. Blocked tests executed zero cases and are not counted as passes.
+2. Story test type check rejected unsupported query `exact` options; lint caught an unused assignment. Corrected test queries/assignment; final type check and lint passed.
+3. First Meridian story run failed: invalid KPI definition-list grouping, logo visible-name mismatch, chart description included in the accessible name, duplicate/formatted currency query and an assumed `aria-modal` attribute. Corrected real markup/naming issues and test assumptions while retaining shared APIs. All final a11y/interaction tests pass.
+4. Full-suite run exposed asynchronous focus restoration (105 passed / 1 failed). Replaced immediate assertion with a wait for real focus; final full suite and coverage both pass. Shared Dialog behaviour was not changed.
+5. Browser harness corrections: native focus setup, asynchronous close restoration, URL-encoded screenshot path, and reset to overview between route/viewport checks. Fixed harness; erroneous screenshot output cleaned. Final script passes all 66 checks, including actual back/forward history and portal theme parity.
+6. npm reported inherited development dependency advisories. Full and production audit results are separated above. No broad audit fix or dependency upgrades performed.
 
-### Fresh local verification — 2026-11-27
+## Remaining limits and next task
 
-Environment: Node.js 24.22.1, npm 11.19.1. These results are fresh runs in this checkout, distinct from the earlier user-reported baseline.
+**Next: await human approval of the targeted security remediation before any commit.** Final design and functionality are approved. Keep commit/push/deployment on hold. Suggested message for a future authorised commit: `feat: build Meridian invoice dashboard`.
 
-| Check | Result |
-| --- | --- |
-| `npm run lint` before and after builds | Passed |
-| `npm exec --no -- tsc -b` | Passed |
-| Manifest preset standalone TypeScript check | Passed with `--ignoreConfig`; the initial direct-file command required this TypeScript 6 flag |
-| `npm test` | Passed: 26 files, 68 tests, 8.88 seconds |
-| `npm run test:coverage` | Passed: 26 files, 68 tests, 9.65 seconds |
-| Statement / branch / function / line coverage | 96.99% / 92.24% / 97.61% / 98.30% — unchanged from Phase 2.6 |
-| `npm run build` | Passed |
-| `npm run build-storybook` | Passed; existing large-chunk and empty MDX-glob warnings remain |
-| Built Storybook index and manifests | Passed: 16 shared component Docs, 68 stories, 21 Docs pages, 26 manifest entries; no unpublished-package imports |
-| Native Storybook MCP discovery | Passed in this session; existing shared components and token/example entries were exposed |
-| `git diff --check` | Passed |
+- Chromium automation only. Native screen reader, Safari/Firefox, Windows forced colours, physical devices and native browser zoom were not verified; automated axe is not a full assistive-technology audit.
+- Single-tab fictional demo, not multi-user accounting. No cross-tab conflict resolution, real payment editing, tax/line items, authentication, backend or network transactions. Snapshot clock is deliberately fixed.
+- Latest-delete undo is visit-local; reset is irreversible after confirmation. Unreadable storage needs explicit reset before replacing its saved snapshot. Storage failures retain memory work but cannot guarantee persistence.
+- Client-side routing needs an SPA fallback on future hosting. Remote CI and deployment remain unexecuted.
+- Development dependency advisories and Storybook chunk warnings remain. Human acceptance is now recorded separately from green tests; it does not clear the dependency advisories.
 
-The first sandboxed test and coverage attempts were blocked by `listen EPERM` on the test server's loopback port. Tests did not execute in those attempts; their empty/zero coverage output is not a valid coverage result. After approved execution outside the sandbox, both commands passed with the results above. Tests were not weakened.
+## Final acceptance and pre-commit review — 2 December 2026
 
-### User-reported template verification
+- User explicitly approved the final Meridian design and functionality. This is final human acceptance, separate from Direction A approval and automated tests. Human design correction rounds remain **0**; the earlier deletion-location question was clarification, not a requested design correction.
+- Fresh full npm audit confirms **3 development-package findings: 1 critical, 2 moderate**; fresh production-only audit confirms **0**. See `DEPENDENCY_REVIEW.md` for exact paths, practical exposure, four underlying advisories and proposed fixes. Findings remain unresolved.
+- Patched versions verified against advisories/npm metadata: cross-spawn 7.1.0; glob 14.0.6; minimatch 11.0.8 addresses both minimatch issues. Only cross-spawn is within its installed parent's current semver range; the Storybook/docgen path needs coordinated review. No automatic upgrade, audit fix, force flag, override or suppression was applied.
+- Reuse candidates and lessons expanded in `REUSABLE_CANDIDATES.md`, including delete-action discoverability, lifecycle rules, readable chart alternatives, portal tokens and focus timing. Nothing promoted to shared components; no UI/source/config/package changes in this review.
+- Prior final verification remains **109 passing tests, 95.76% line coverage, both builds/lint/types passed and 66 browser assertions passed**. No application tests/builds rerun for this documentation-only review. Screen readers, Safari/Firefox, physical devices, Windows forced colours, native zoom, remote CI and deployment remain unverified/unexecuted as described above.
+- Current CI workflow re-inspected: its coverage command still runs both logic and Storybook projects. No remote run triggered.
+- Review-only technical failure: initial sandboxed audit request failed DNS/network access; approved read-only retry succeeded. The full audit exits 1 because advisories remain; the production audit exits 0. Registry/advisory retrieval did not change dependencies.
+- Final Git status is recorded in `verification/final-git-status.txt`. Changes remain unstaged; no new commit, push or deployment. Documentation whitespace and protected-file integrity checks are recorded in `verification/final-review.json`.
 
-The user created a separate repository, `website-starter-demo`, using the GitHub template. **Local starter portability is verified.**
+## Targeted dependency security remediation — 2 December 2026
 
-| Check | Result |
-| --- | --- |
-| GitHub template creation and clone | Passed |
-| `npm ci` and browser setup | Passed |
-| Storybook startup | Passed |
-| `website-builder` discovery and invocation | Passed |
-| Native Storybook MCP | `docs-list`, `docs-show`, and `docs-show-story` all worked |
-| ESLint and TypeScript | Passed |
-| Browser tests and line coverage | 68 tests passed across 26 files; 98.30% line coverage |
-| Production and Storybook builds | Passed |
-| Design system and Storybook inventory | 16 shared components, 68 stories, 21 documentation pages |
-| Development server | Verified on port 5174 |
-| Git working tree and baseline comparison | Clean working tree; the user reported no differences from the original baseline |
-| GitHub Actions | Passed in `website-starter-demo`, as confirmed by the user |
+User authorised compatible targeted dependency security fixes, full re-verification, and no commit/push/deployment. Approved design/functionality remain unchanged; human design correction rounds remain **0**. Only this project was modified.
 
-### Verification limitations
-
-- Sandbox port restrictions required approved execution. Existing Storybook large-chunk and empty MDX-glob warnings remain.
-- Visual and end-to-end website quality remain unverified. Those checks belong to Phase 3.5.
-
-## Phase 3.5 Workflow Validation
-
-### FORM & FIELD trial in website-starter-demo
-
-These results were supplied by the user for the separate website checkout.
-
-| Check | Reported result |
-| --- | --- |
-| Additional implementation instructions | None |
-| Permission requests | Six |
-| Shared components | Four reused; names and newly created components were not recorded |
-| Dependencies and shared component APIs | No new dependencies or shared API changes |
-| Browser tests and line coverage | 69 tests passed across 27 files; 98.40% line coverage |
-| Native Storybook MCP | Used |
-| Responsive and automated accessibility checks | Passed |
-| Start, finish, and total development time | Not recorded |
-| Failed checks and retries | Not recorded |
-
-At this checkpoint, independent automatic skill selection remained unverified and human design approval was pending. Both requirements were subsequently satisfied as recorded in the completion record below.
-
-### Starter refinements
-
-The [starter guide](project-starter.md#customise-the-website) now includes scoped brand colours and a repeatable [browser review](project-starter.md#browser-review). The website-builder skill prefers focused tests before full verification, reuses relevant MCP results, and records approvals, retries, and verification limits. Future TypeScript under `src/website/` is included in V8 coverage.
-
-The starter checks ran from 22:45:08 to 22:45:23 AEDT on 2026-11-27. Lint passed before and after the builds, TypeScript passed, and both builds passed. The coverage configuration check confirmed that website source is eligible and stories remain excluded. The brand contrast calculation passed for the sample button, hover, background, and surface pairs in both themes after correcting the check's token parser to handle digits.
-
-One permission request covered starter edits and local test networking. Both Vitest commands discovered 26 files, but Chromium stopped at startup with `bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.<pid>: Permission denied (1100)`. No tests ran or produced fresh coverage. The verified design system baseline above remains the comparison point. This refinement adapted the existing Container and Section guidance without introducing components.
-
-### Browser verification retry
-
-On 2026-11-27, the initial attempts at `npm test` and `npm run test:coverage` ran from 22:48:24 to 22:48:28 AEDT. Both stopped at `listen EPERM: operation not permitted ::1:23315`. A one-time network permission grant allowed a retry from 22:48:42 to 22:48:46 AEDT. Both commands then discovered 26 files, but macOS denied Chromium startup with `bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.<pid>: Permission denied (1100)`. The request to run only these two commands outside the sandbox was rejected by the session's approval policy (`sandbox_approval: false`).
-
-Zero tests ran on the retry. Its zero-filled coverage output is unusable as a coverage measurement. The 26 discovered files match the original baseline's file count. At that point, the original 68 passing tests and coverage (96.99% statements, 92.24% branches, 97.61% functions, 98.30% lines) were the latest verified starter baseline.
-
-The configuration diff only adds `src/website/` to the include glob. The V8 provider and story exclusions are unchanged. A file-matching check covered all 45 tracked TypeScript paths in the original scope and confirmed expected inclusion or exclusion. It also verified that future website TypeScript is included and website stories are excluded.
-
-### User-confirmed workflow refinement verification
-
-The user successfully ran the browser tests and coverage from a normal VS Code terminal. The file count, test count, and all four coverage metrics match the original starter baseline.
-
-| Check | Result |
-| --- | ---: |
-| Test files passed | 26 |
-| Tests passed | 68 |
-| Test duration | 8.59 seconds |
-| Statement coverage | 96.99% |
-| Branch coverage | 92.24% |
-| Function coverage | 97.61% |
-| Line coverage | 98.30% |
-
-**Workflow refinement checks passed.** At this checkpoint, Phase 3.5 remained pending independent automatic skill selection and human design approval. See the subsequent completion record below for the current status.
-
-### Completed workflow validation — 2026-11-28
-
-**Phase 3.5 and Phase 3 are complete.** The user supplied the following successful trial results and acceptance confirmations. These record verification performed in the website trials; no tests were rerun and no trial checkout was independently inspected during this documentation update. Earlier verification records and blocked attempts remain historical evidence.
-
-#### Verified trial results — supplied by the user
-
-| Measure | FORM & FIELD | AFTER SIGNAL |
-| --- | --- | --- |
-| Website | Architecture and interior design | Electronic music festival |
-| Sections | 6 | 8 |
-| Shared components reused | 4 | 5 |
-| Passing tests | 69 | 69 |
-| Line coverage | 98.40% | 98.44% |
-| Additional dependencies | None | None |
-| Permission requests | 6 | 7 |
-
-AFTER SIGNAL also verified independent automatic selection of `website-builder`, loading of its `SKILL.md`, native Storybook MCP usage, and focused testing before full testing. These results close the earlier automatic-selection gap; they do not retroactively change the planning-only conditions of the Phase 3.3 checks. FORM & FIELD's earlier detailed trial record remains above.
-
-#### User-reported human acceptance
-
-- The user approved both website designs.
-- Mobile layouts were manually confirmed for both trials.
-- AFTER SIGNAL stage filtering was confirmed.
-- FAQ interaction and demo ticket interaction were confirmed.
-
-These are human acceptance confirmations supplied by the user, separate from automated test and coverage results.
-
-#### Remaining limitations
-
-- Total development duration was not recorded; test execution durations elsewhere in this log are not total development time.
-- No controlled comparison was performed against traditional development or unstructured AI coding. These trials do not establish measured time or productivity savings.
-- Full cross-browser and screen reader verification remains incomplete.
-- Forms and ticket transactions are demo-only; real message delivery and ticket purchasing were not validated.
-
-This documentation-only finalisation changes no application source and reruns no tests, builds or CI. Phase 4 — Real Website Development is the next task.
-
-## Known issues and limits
-
-- Storybook defaults to reporting accessibility violations without failing. Selected stories opt in to failing on violations, so a green suite alone is not a full accessibility audit.
-- Dialog's default backdrop dismissal behaviour, the form's built-in demo login, and the showcase checkbox now have targeted checks. Existing Tabs stories cover automatic and manual selection, focus, and skipping disabled tabs. Its remaining key-type guard has no public numeric ID input.
-- Source review found labelled controls, visible focus styles, and no active component animations. Select restores the native arrow in forced colours. Windows forced-colours focus and selection and cross-browser assistive technology behaviour still need runtime verification. The showcase also includes demo-only buttons without actions.
-- Storybook still reports large generated chunks. The unused starter stylesheet and assets are retained as source files.
-
-## Phase 4.2 Design System & Skill Refinement
-
-### Implementation — 2026-11-30
-
-Approved scope: six instruction/documentation files only. Added distinct concepts when direction is undecided, audience/objective rationale, proportionate visual evidence, human direction approval before full implementation, asset distinctions and correction tracking. Detailed examples live in the existing starter guide. No new tools, dependencies, shared APIs or test configuration. Skill name, description, location, MCP usage and local fallback remain unchanged.
-
-### Evidence and provenance
-
-Original and adjacent project records were inspected during review. FORM & FIELD records warm architectural composition, four reused components, 69 tests and 98.40% line coverage. AFTER SIGNAL records experimental typography/composition, five reused components, 69 tests and 98.44% line coverage. Later human approval is user-reported in this log; older project-local pending statements are historical.
-
-VOID & FORM's progress, workflow lessons and asset ledger document one human correction round from similar soft architectural minimalism to sculptural photography, bold type, geometric composition and stronger contrast, followed by approval. Historical final local results: 78 tests, 98.06% line coverage, seven reused components. Recorded development windows total 32m 51s, plus 7m 11s final audit, excluding unrecorded planning and between-turn human review. These are saved records, not fresh reruns or productivity evidence. Local commit `8cda18f` was inspected. Phase 4.1 completion, push and GitHub CI success were confirmed by the user; remote push/CI were not independently verified. Project-local pre-commit wording predates that report.
-
-### Refinement verification
-
-Fresh local verification on 2026-11-30, Node 24.22.1:
-
-| Check | Result |
-| --- | --- |
-| Lint before and after builds; TypeScript `tsc -b` | Passed |
-| `npm test` | 26 files, 68 tests passed; 9.10s |
-| `npm run test:coverage` | 26 files, 68 tests passed; 9.92s |
-| Statements / branches / functions / lines | 96.99% / 92.24% / 97.61% / 98.30% — unchanged from starter baseline |
-| Production and Storybook builds | Passed; existing empty MDX-glob and large-chunk warnings remain |
-| Built Storybook index | 68 stories, 21 Docs pages retained |
-| Skill discovery compatibility | Existing session catalog lists website-builder; name/description front matter is byte-for-byte unchanged, repository location and all local link targets checked |
-| Skill length (`wc`, not model tokens) | Before: 31 lines, 511 words, 3821 bytes; after: 35 lines, 584 words, 4494 bytes |
-| Diff scope and whitespace | Six authorised files only; `git diff --check` passed after removing a trailing blank line |
-
-The first edit was blocked by protected `.agents` writes; approved execution applied the six-file update. Initial sandboxed tests stopped at loopback `listen EPERM` with zero tests executed; the approved outside-sandbox retry passed. Coverage also ran with approved outside-sandbox execution. No checks were weakened.
-
-The bundled `quick_validate.py` could not run because Python lacks PyYAML; an attempted existing Node YAML parser was also unavailable. No packages were installed. Instead, direct checks verified unchanged front matter, discovery folder/name, reference targets and built inventory. This is a static compatibility check, not a fresh-session discovery or behaviour test. Those remain unverified until the independent project. The actual CI workflow was inspected and remains unchanged; no new GitHub Actions run was triggered.
-
-Final review kept detailed examples in the guide, removed obsolete current starter-pending status, and preserved historical results with their provenance. Creative freedom and all shared source, APIs, accessibility behaviour, dependencies and test configuration are unchanged.
-
-### Remaining validation
-
-**Implemented, awaiting practical workflow validation.** The next independent website project must demonstrate skill discovery/loading, distinct concepts when direction is undecided, useful visual evidence, human approval before full implementation, asset provenance, technical and human acceptance, and separate correction records. Also check that small tasks or established directions avoid unnecessary concepts. Preserve accessibility, shared APIs and quality checks. No full cross-browser/screen-reader or live transaction verification is established here.
-
-## Next task
-
-Validate **Phase 4.2** in the next independent website project using the refined creative review and execution record. Keep practical validation pending until evidence is recorded; Phase 3 remains complete.
+- **Resolved:** cross-spawn 7.0.6 -> **7.1.2**, inside ESLint 10.15.0's `^7.0.6` range. Patched minimum 7.1.0 and resolved 7.1.2 engine/dependencies checked; Node 24/macOS spawn smoke test and full `npm ls` tree validation passed. Windows runtime was not available for direct testing.
+- **Package diff reviewed:** package.json unchanged; exactly one package-lock entry changed, including version, tarball URL and integrity. No other package versions changed, no direct dependencies or overrides introduced, no audit-fix/force used. Reviewed diff saved under `verification/security-remediation/`.
+- **Deferred:** glob 13.0.7 / minimatch 10.2.6, both moderate. Latest Storybook 10 patch 10.6.10 still depends on docgen `^0.7.0`; docgen 0.7.0 -> glob `^13.0.1` -> minimatch `^10.2.2` cannot reach the patched major versions. A parent patch update would not resolve them. Docgen 0.9.1 and Storybook 11 require a separate integration/migration review; incompatible overrides are excluded. See `DEPENDENCY_REVIEW.md`.
+- **Fresh quality checks:** lint before builds and after builds, standalone TypeScript, **28 files / 109 tests passed (12.31s)**; coverage **109 passed (11.76s)**; statements/branches/functions/lines **90.70/87.94/89.11/95.76%**; application and Storybook builds passed. Production JS/CSS generated asset names/sizes match the approved build. Existing Storybook empty-MDX/chunk warnings remain.
+- **Fresh browser checks:** **66 passed**, zero page errors, both themes and all five viewport widths, invoice flow/persistence, URL history, keyboard/focus and axe. Source/shared APIs/styles/stories/configuration/harness hashes unchanged.
+- **Fresh audit:** **0 critical/high, 2 moderate development-package findings**; production **0**. Full audit exits 1 because findings remain; production audit exits 0. Practical residual risk is build/developer pattern processing, not an established browser invoice-input attack path.
+- CI workflow inspected again: coverage runs both logic and Storybook projects. No remote CI, commit, push or deployment. Native assistive technology, other browsers/devices, Windows and native zoom remain unverified.
+- Timing, package/source integrity, raw results and final status are recorded under `verification/security-remediation/`. This is a fresh remediation pass, separate from earlier implementation and documentation-only review. Start/finish timestamps are in its session.json; active coding versus wait time is unrecorded.
+- Technical notes: initial sandboxed metadata retrieval stalled; approved network retry succeeded. No test or quality-check failure occurred in this remediation pass. Human security acceptance is pending; existing human visual/functional acceptance is retained.

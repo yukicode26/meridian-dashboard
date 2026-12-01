@@ -13,9 +13,12 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/App.tsx', 'src/{components,examples,website}/**/*.{ts,tsx}'],
-      exclude: ['**/*.stories.*'],
+      exclude: ['**/*.stories.*', '**/*.test.*'],
     },
     projects: [{
+      extends: true,
+      test: { name: 'logic', environment: 'node', include: ['src/website/**/*.test.ts'] },
+    }, {
       extends: true,
       plugins: [
       // The plugin will run tests for the stories defined in your Storybook config

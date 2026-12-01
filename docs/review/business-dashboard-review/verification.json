@@ -1,0 +1,48 @@
+{
+  "recorded_at": "2026-12-01T11:53:55.247246+00:00",
+  "scope": "isolated planning artifacts only",
+  "model_checks": {
+    "passed": 11,
+    "failed": 0
+  },
+  "javascript_syntax": "prototype.js and model.js passed node --check",
+  "preservation": {
+    "projects": 5,
+    "files_hashed": 478,
+    "changes": []
+  },
+  "desktop_visual_review": [
+    "meridian",
+    "folio",
+    "relay"
+  ],
+  "not_verified": [
+    "browser interaction flows",
+    "320/375/768/1024/1440 viewport matrix",
+    "screen reader",
+    "full keyboard navigation",
+    "contrast audit",
+    "candidate dependency exact compatibility"
+  ],
+  "not_run": [
+    "existing project quality commands: unchanged production code"
+  ],
+  "notes": [
+    "Initial HTML reference check detected verification.json before it was written; generated manifest then repeated check."
+  ],
+  "permission_escalations": 0,
+  "installs": 0,
+  "commits": 0,
+  "pushes": 0,
+  "deployments": 0,
+  "html_checks": {
+    "passed": [
+      "index.html",
+      "meridian.html",
+      "folio.html",
+      "relay.html"
+    ],
+    "duplicate_ids": 0,
+    "missing_local_references": 0
+  }
+}

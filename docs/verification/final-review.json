@@ -1,0 +1,37 @@
+{
+  "reviewFinishedAt": "2026-12-01T21:15:08.815622+00:00",
+  "humanVisualAndFunctionalApproval": "approved by user, 2 December 2026 Melbourne",
+  "protectedApplicationConfigPackageFilesChecked": 73,
+  "protectedFilesChangedDuringReview": [],
+  "whitespaceCheck": "passed",
+  "stagedFiles": [],
+  "freshAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 0,
+    "critical": 1,
+    "total": 3
+  },
+  "freshProductionAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "applicationTestsRerun": false,
+  "buildsRerun": false,
+  "priorVerification": {
+    "files": 28,
+    "tests": 109,
+    "lineCoveragePercent": 95.76,
+    "browserAssertions": 66
+  },
+  "dependencyChangesApplied": false,
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "nextGate": "separate human approval before commit or dependency changes"
+}

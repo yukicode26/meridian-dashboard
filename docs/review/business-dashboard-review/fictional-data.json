@@ -1,0 +1,195 @@
+{
+  "asOf": "2026-11-30",
+  "clients": [
+    "Client Aster",
+    "Client Cove",
+    "Client Kestrel",
+    "Client Lumen",
+    "Client Morrow"
+  ],
+  "invoices": [
+    {
+      "id": "INV-601",
+      "client": "Client Aster",
+      "issuedOn": "2026-06-03",
+      "dueOn": "2026-06-18",
+      "amountCents": 480000,
+      "receivedCents": 480000,
+      "state": "issued"
+    },
+    {
+      "id": "INV-602",
+      "client": "Client Cove",
+      "issuedOn": "2026-06-17",
+      "dueOn": "2026-07-01",
+      "amountCents": 960000,
+      "receivedCents": 960000,
+      "state": "issued"
+    },
+    {
+      "id": "INV-703",
+      "client": "Client Kestrel",
+      "issuedOn": "2026-07-03",
+      "dueOn": "2026-07-17",
+      "amountCents": 320000,
+      "receivedCents": 320000,
+      "state": "issued"
+    },
+    {
+      "id": "INV-704",
+      "client": "Client Lumen",
+      "issuedOn": "2026-07-20",
+      "dueOn": "2026-08-03",
+      "amountCents": 750000,
+      "receivedCents": 750000,
+      "state": "issued"
+    },
+    {
+      "id": "INV-805",
+      "client": "Client Aster",
+      "issuedOn": "2026-08-05",
+      "dueOn": "2026-08-19",
+      "amountCents": 640000,
+      "receivedCents": 640000,
+      "state": "issued"
+    },
+    {
+      "id": "INV-806",
+      "client": "Client Morrow",
+      "issuedOn": "2026-08-22",
+      "dueOn": "2026-09-05",
+      "amountCents": 1120000,
+      "receivedCents": 560000,
+      "state": "issued"
+    },
+    {
+      "id": "INV-907",
+      "client": "Client Cove",
+      "issuedOn": "2026-09-04",
+      "dueOn": "2026-09-18",
+      "amountCents": 580000,
+      "receivedCents": 580000,
+      "state": "issued"
+    },
+    {
+      "id": "INV-908",
+      "client": "Client Kestrel",
+      "issuedOn": "2026-09-21",
+      "dueOn": "2026-10-05",
+      "amountCents": 840000,
+      "receivedCents": 840000,
+      "state": "issued"
+    },
+    {
+      "id": "INV-1009",
+      "client": "Client Lumen",
+      "issuedOn": "2026-10-05",
+      "dueOn": "2026-10-19",
+      "amountCents": 420000,
+      "receivedCents": 0,
+      "state": "issued"
+    },
+    {
+      "id": "INV-1010",
+      "client": "Client Morrow",
+      "issuedOn": "2026-10-25",
+      "dueOn": "2026-11-08",
+      "amountCents": 900000,
+      "receivedCents": 900000,
+      "state": "issued"
+    },
+    {
+      "id": "INV-1111",
+      "client": "Client Aster",
+      "issuedOn": "2026-11-09",
+      "dueOn": "2026-11-23",
+      "amountCents": 360000,
+      "receivedCents": 0,
+      "state": "issued"
+    },
+    {
+      "id": "INV-1112",
+      "client": "Client Cove",
+      "issuedOn": "2026-11-20",
+      "dueOn": "2026-12-04",
+      "amountCents": 680000,
+      "receivedCents": 0,
+      "state": "issued"
+    },
+    {
+      "id": "INV-1113",
+      "client": "Client Kestrel",
+      "issuedOn": "2026-11-25",
+      "dueOn": "2026-12-09",
+      "amountCents": 250000,
+      "receivedCents": 0,
+      "state": "draft"
+    },
+    {
+      "id": "INV-1114",
+      "client": "Client Morrow",
+      "issuedOn": "2026-11-28",
+      "dueOn": "2026-12-12",
+      "amountCents": 510000,
+      "receivedCents": 0,
+      "state": "issued"
+    }
+  ],
+  "metrics": {
+    "billed": 8560000,
+    "received": 6030000,
+    "outstanding": 2530000,
+    "overdue": 1340000,
+    "overdueCount": 3
+  },
+  "monthly": [
+    {
+      "month": "Jun",
+      "billed": 1440000,
+      "received": 1440000,
+      "outstanding": 0,
+      "overdue": 0,
+      "overdueCount": 0
+    },
+    {
+      "month": "Jul",
+      "billed": 1070000,
+      "received": 1070000,
+      "outstanding": 0,
+      "overdue": 0,
+      "overdueCount": 0
+    },
+    {
+      "month": "Aug",
+      "billed": 1760000,
+      "received": 1200000,
+      "outstanding": 560000,
+      "overdue": 560000,
+      "overdueCount": 1
+    },
+    {
+      "month": "Sep",
+      "billed": 1420000,
+      "received": 1420000,
+      "outstanding": 0,
+      "overdue": 0,
+      "overdueCount": 0
+    },
+    {
+      "month": "Oct",
+      "billed": 1320000,
+      "received": 900000,
+      "outstanding": 420000,
+      "overdue": 420000,
+      "overdueCount": 1
+    },
+    {
+      "month": "Nov",
+      "billed": 1550000,
+      "received": 0,
+      "outstanding": 1550000,
+      "overdue": 360000,
+      "overdueCount": 1
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "recordedAt": "2026-12-01T21:21:05.556Z",
+  "base": "http://127.0.0.1:5174",
+  "results": [
+    {
+      "name": "desktop baseline and chart alternative",
+      "result": "passed"
+    },
+    {
+      "name": "light 320px reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 320px axe accessibility",
+      "result": "passed"
+    },
+    {
+      "name": "light 320px /invoices/new reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 320px /invoices/INV-806 reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 320px /clients reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 320px /demo-settings reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 375px reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 375px axe accessibility",
+      "result": "passed"
+    },
+    {
+      "name": "light 375px /invoices/new reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 375px /invoices/INV-806 reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 375px /clients reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 375px /demo-settings reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 768px reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 768px axe accessibility",
+      "result": "passed"
+    },
+    {
+      "name": "light 768px /invoices/new reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 768px /invoices/INV-806 reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 768px /clients reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 768px /demo-settings reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 1024px reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 1024px axe accessibility",
+      "result": "passed"
+    },
+    {
+      "name": "light 1024px /invoices/new reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 1024px /invoices/INV-806 reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 1024px /clients reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 1024px /demo-settings reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 1440px reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 1440px axe accessibility",
+      "result": "passed"
+    },
+    {
+      "name": "light 1440px /invoices/new reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 1440px /invoices/INV-806 reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 1440px /clients reflow",
+      "result": "passed"
+    },
+    {
+      "name": "light 1440px /demo-settings reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 320px reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 320px axe accessibility",
+      "result": "passed"
+    },
+    {
+      "name": "dark 320px /invoices/new reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 320px /invoices/INV-806 reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 320px /clients reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 320px /demo-settings reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 375px reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 375px axe accessibility",
+      "result": "passed"
+    },
+    {
+      "name": "dark 375px /invoices/new reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 375px /invoices/INV-806 reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 375px /clients reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 375px /demo-settings reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 768px reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 768px axe accessibility",
+      "result": "passed"
+    },
+    {
+      "name": "dark 768px /invoices/new reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 768px /invoices/INV-806 reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 768px /clients reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 768px /demo-settings reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 1024px reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 1024px axe accessibility",
+      "result": "passed"
+    },
+    {
+      "name": "dark 1024px /invoices/new reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 1024px /invoices/INV-806 reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 1024px /clients reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 1024px /demo-settings reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 1440px reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 1440px axe accessibility",
+      "result": "passed"
+    },
+    {
+      "name": "dark 1440px /invoices/new reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 1440px /invoices/INV-806 reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 1440px /clients reflow",
+      "result": "passed"
+    },
+    {
+      "name": "dark 1440px /demo-settings reflow",
+      "result": "passed"
+    },
+    {
+      "name": "keyboard skip link and focus indicator",
+      "result": "passed"
+    },
+    {
+      "name": "create, persist, edit, issue and reconcile metrics",
+      "result": "passed"
+    },
+    {
+      "name": "partial payment validation and reset confirmation",
+      "result": "passed"
+    },
+    {
+      "name": "search URL, history, empty state and not-found route",
+      "result": "passed"
+    },
+    {
+      "name": "corrupt storage remains untouched until explicit reset",
+      "result": "passed"
+    }
+  ],
+  "pageErrors": [],
+  "limitations": [
+    "Chromium only; screenshots require human acceptance",
+    "No assistive technology or physical device session"
+  ]
+}
