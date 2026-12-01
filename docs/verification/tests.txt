@@ -1,0 +1,15 @@
+
+> meridian-dashboard@0.0.0 test
+> vitest run
+
+│
+▲  No story files found for the specified pattern: src/**/*.mdx
+
+ RUN  v5.1.1 /Users/ymckay/Documents/Yuki Projects/meridian-dashboard
+
+
+ Test Files  28 passed (28)
+      Tests  109 passed (109)
+   Start at  07:28:22
+   Duration  11.78s (tests 38%, worker 29%, setup 23%, import 10%)
+

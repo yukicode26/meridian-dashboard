@@ -1,0 +1,193 @@
+
+> meridian-dashboard@0.0.0 build-storybook
+> storybook build
+
+
+┌  Building storybook v10.6.8
+│
+◇  Cleaning outputDir: storybook-static
+│
+◇  Loading presets
+│
+◇  Building manager..
+│
+●  Building open services..
+│
+●  Building preview..
+│
+▲  No story files found for the specified pattern: src/**/*.mdx
+│  Vite vite v8.3.8 building client environment for production...
+transforming...
+✓ 627 modules transformed.
+rendering chunks...
+computing gzip size...
+│  Vite storybook-static/iframe.html
+│  19.06 kB │ gzip:   5.36 kB
+│  storybook-static/assets/DashboardApp-DaQli6Mw.css
+│  8.44 kB │ gzip:   2.37 kB
+│  storybook-static/assets/iframe-lK_QgM6e.css
+│  25.73 kB │ gzip:   5.67 kB
+│  storybook-static/assets/iframe-BenBDNJp.js
+│  0.04 kB │ gzip:   0.06 kB
+│  storybook-static/assets/components-BWJrl3o_.js
+│  0.23 kB │ gzip:   0.19 kB
+│  storybook-static/assets/chunk-242VQQM5-DgLL3Sdg.js
+│  0.24 kB │ gzip:   0.20 kB
+│  storybook-static/assets/formatter-L2YTDE3Q-HGfh58rE.js
+│  0.30 kB │ gzip:   0.23 kB
+│  storybook-static/assets/chunk-QQBDHPVZ-DGKYZDIn.js
+│  0.32 kB │ gzip:   0.19 kB
+│  storybook-static/assets/fieldControlStyles-DyI-XuYh.js
+│  0.34 kB │ gzip:   0.22 kB
+│  storybook-static/assets/useEvent-BhPXk3pe.js
+│  0.37 kB │ gzip:   0.26 kB
+│  storybook-static/assets/Card-CTPhAEp_.js
+│  0.44 kB │ gzip:   0.30 kB
+│  storybook-static/assets/react-NaSF4cC8.js
+│  0.58 kB │ gzip:   0.34 kB
+│  storybook-static/assets/Textarea-Czq8XeUU.js
+│  0.70 kB │ gzip:   0.43 kB
+│  storybook-static/assets/Alert-BSP91Npe.js
+│  0.76 kB │ gzip:   0.43 kB
+│  storybook-static/assets/Checkbox-3vP-g8Uv.js
+│  0.79 kB │ gzip:   0.47 kB
+│  storybook-static/assets/shim-DAlyJJyr.js
+│  0.86 kB │ gzip:   0.46 kB
+│  storybook-static/assets/Badge-CgePMB9O.js
+│  0.86 kB │ gzip:   0.47 kB
+│  storybook-static/assets/Container-vRzo2D3H.js
+│  0.87 kB │ gzip:   0.48 kB
+│  storybook-static/assets/Input-D8D038L3.js
+│  0.94 kB │ gzip:   0.50 kB
+│  storybook-static/assets/FormField-BDwjEgg7.js
+│  0.94 kB │ gzip:   0.56 kB
+│  storybook-static/assets/Spacing.stories-B5VbrefU.js
+│  1.02 kB │ gzip:   0.50 kB
+│  storybook-static/assets/rolldown-runtime-sJBDdmOt.js
+│  1.20 kB │ gzip:   0.67 kB
+│  storybook-static/assets/Select-ClvhfJI8.js
+│  1.23 kB │ gzip:   0.70 kB
+│  storybook-static/assets/Switch-D4jlvwpG.js
+│  1.25 kB │ gzip:   0.62 kB
+│  storybook-static/assets/Typography.stories-CjNMy2ye.js
+│  1.26 kB │ gzip:   0.52 kB
+│  storybook-static/assets/RadioGroup-C3E1Vfpk.js
+│  1.29 kB │ gzip:   0.61 kB
+│  storybook-static/assets/Colors.stories-tMPM9krH.js
+│  1.60 kB │ gzip:   0.64 kB
+│  storybook-static/assets/Alert.stories-CXHchpGk.js
+│  1.64 kB │ gzip:   0.82 kB
+│  storybook-static/assets/chunk-IMSF75WX-CjLAjAi6.js
+│  1.67 kB │ gzip:   0.90 kB
+│  storybook-static/assets/SettingsPanel.stories-D0uWY-_4.js
+│  1.71 kB │ gzip:   0.87 kB
+│  storybook-static/assets/Button-ODJEm0Km.js
+│  1.71 kB │ gzip:   0.71 kB
+│  storybook-static/assets/preload-helper-Dt5pTa-y.js
+│  1.74 kB │ gzip:   0.90 kB
+│  storybook-static/assets/SignupForm-nHhImqJj.js
+│  1.83 kB │ gzip:   0.91 kB
+│  storybook-static/assets/components-BsJBt5jg.js
+│  1.87 kB │ gzip:   0.88 kB
+│  storybook-static/assets/Card.stories-CA8tqKul.js
+│  1.88 kB │ gzip:   0.89 kB
+│  storybook-static/assets/Badge.stories-DCyhB9Rh.js
+│  2.05 kB │ gzip:   0.98 kB
+│  storybook-static/assets/ContactForm-Dj2wsS9l.js
+│  2.42 kB │ gzip:   1.05 kB
+│  storybook-static/assets/Appearance.stories-Bv_OXzqp.js
+│  2.49 kB │ gzip:   0.88 kB
+│  storybook-static/assets/Checkbox.stories-DYvCylve.js
+│  2.80 kB │ gzip:   1.18 kB
+│  storybook-static/assets/RadioGroup.stories-D32TQIa6.js
+│  2.87 kB │ gzip:   1.09 kB
+│  storybook-static/assets/Textarea.stories-56iu2qlf.js
+│  3.34 kB │ gzip:   1.25 kB
+│  storybook-static/assets/chunk-DRQKCCAG-BesIColZ.js
+│  3.37 kB │ gzip:   1.40 kB
+│  storybook-static/assets/Switch.stories-FjuqMoLb.js
+│  3.56 kB │ gzip:   1.17 kB
+│  storybook-static/assets/Container.stories-DgBuoDVp.js
+│  3.72 kB │ gzip:   1.58 kB
+│  storybook-static/assets/Accordion.stories-B8YjJYaX.js
+│  3.78 kB │ gzip:   1.28 kB
+│  storybook-static/assets/ContactForm.stories-CpcUVLai.js
+│  3.81 kB │ gzip:   1.23 kB
+│  storybook-static/assets/Input.stories-Ep_6C88_.js
+│  3.85 kB │ gzip:   1.44 kB
+│  storybook-static/assets/react-dom-DQ1EVkvs.js
+│  3.90 kB │ gzip:   1.42 kB
+│  storybook-static/assets/Tabs.stories-CPvDrnAw.js
+│  4.66 kB │ gzip:   1.47 kB
+│  storybook-static/assets/App.stories-COGQOZyf.js
+│  4.74 kB │ gzip:   1.76 kB
+│  storybook-static/assets/Heading-CzyOhApu.js
+│  4.89 kB │ gzip:   2.11 kB
+│  storybook-static/assets/Section.stories-RRXlKjq7.js
+│  4.96 kB │ gzip:   1.85 kB
+│  storybook-static/assets/chunk-S6AASC6I-D9Pk2YxV.js
+│  5.38 kB │ gzip:   2.06 kB
+│  storybook-static/assets/SignupForm.stories-C5hElEy2.js
+│  5.50 kB │ gzip:   1.33 kB
+│  storybook-static/assets/FormField.stories-DUbWyr9i.js
+│  5.71 kB │ gzip:   1.79 kB
+│  storybook-static/assets/Button.stories-BSO3rcgI.js
+│  5.71 kB │ gzip:   1.89 kB
+│  storybook-static/assets/Select.stories-DqpMwcYh.js
+│  6.07 kB │ gzip:   1.91 kB
+│  storybook-static/assets/Accordion-CCJN-_B5.js
+│  6.97 kB │ gzip:   2.56 kB
+│  storybook-static/assets/LandingPage.stories-R-iE7BEJ.js
+│  7.24 kB │ gzip:   2.43 kB
+│  storybook-static/assets/Dialog.stories-9PHu1O9Y.js
+│  7.70 kB │ gzip:   2.27 kB
+│  storybook-static/assets/LoginForm.stories-BSwYHkTi.js
+│  7.95 kB │ gzip:   2.37 kB
+│  storybook-static/assets/chunk-W22LQPXL-Cdgyk8n1.js
+│  22.63 kB │ gzip:   7.54 kB
+│  storybook-static/vite-inject-mocker-entry.js
+│  27.75 kB │ gzip:   9.66 kB
+│  storybook-static/assets/matchers-JIUQ3HVY-DLBmcvP1.js
+│  28.75 kB │ gzip:   9.66 kB
+│  storybook-static/assets/Dialog-B0sP66Tn.js
+│  29.09 kB │ gzip:  10.83 kB
+│  storybook-static/assets/Color-6AOWCN3U-KieYv6f0.js
+│  30.37 kB │ gzip:  11.48 kB
+│  storybook-static/assets/WithTooltip-CDUNV5IS-Dr1QeC-R.js
+│  32.73 kB │ gzip:  11.47 kB
+│  storybook-static/assets/inertValue-ks3su3Qr.js
+│  33.17 kB │ gzip:  10.19 kB
+│  storybook-static/assets/useControlledState-D1U4JmnO.js
+│  38.40 kB │ gzip:  13.04 kB
+│  storybook-static/assets/Tabs-T3S6RwuH.js
+│  44.10 kB │ gzip:  13.82 kB
+│  storybook-static/assets/theming-32SnhBWw.js
+│  55.34 kB │ gzip:  21.32 kB
+│  storybook-static/assets/syntaxhighlighter-4REYKNEV-BpaiBAHy.js
+│  75.84 kB │ gzip:  27.23 kB
+│  storybook-static/assets/DashboardApp.stories-Cg7jig4M.js
+│  84.07 kB │ gzip:  25.41 kB
+│  storybook-static/assets/react-18-Dof-rKKe.js
+│  207.57 kB │ gzip:  65.18 kB
+│  storybook-static/assets/axe-DwQWa0aR.js
+│  660.96 kB │ gzip: 188.40 kB
+│  storybook-static/assets/DocsRenderer-JROSPFPF-DKm9q0Uk.js
+│  750.36 kB │ gzip: 237.41 kB
+│  storybook-static/assets/iframe-BOivN3ld.js
+│  1,147.33 kB │ gzip: 327.16 kB
+
+│
+▲  Vite [plugin builtin:vite-reporter]
+│  (!) Some chunks are larger than 500 kB after minification. Consider:
+│  - Using dynamic import() to code-split the application
+│  - Use build.rolldownOptions.output.codeSplitting to improve chunking:
+│  ]8;;https://rolldown.rs/reference/OutputOptions.codeSplittinghttps://rolldown.rs/reference/OutputOptions.codeSplitting]8;;
+│  - Adjust chunk size limit for this warning via
+│  build.chunkSizeWarningLimit.
+│  Vite ✓ built in 1.24s
+│
+◇  Output directory: /Users/ymckay/Documents/Yuki
+│  Projects/meridian-dashboard/storybook-static
+│
+└  Storybook build completed successfully
+

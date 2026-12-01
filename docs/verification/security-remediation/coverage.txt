@@ -1,0 +1,46 @@
+
+> meridian-dashboard@0.0.0 test:coverage
+> vitest run --coverage
+
+│
+▲  No story files found for the specified pattern: src/**/*.mdx
+
+ RUN  v5.1.1 /Users/ymckay/Documents/Yuki Projects/meridian-dashboard
+      Coverage enabled with v8
+
+
+ Test Files  28 passed (28)
+      Tests  109 passed (109)
+   Start at  08:20:46
+   Duration  11.76s (tests 44%, worker 28%, setup 22%, import 5%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |    90.7 |    87.94 |   89.11 |   95.76 |                   
+ ...ponents/Dialog |   94.73 |    72.72 |     100 |     100 |                   
+  Dialog.tsx       |   94.73 |    72.72 |     100 |     100 | 29,56,64          
+ ...omponents/Tabs |     100 |    66.66 |     100 |     100 |                   
+  Tabs.tsx         |     100 |    66.66 |     100 |     100 | 28                
+ src/examples      |   95.23 |    81.48 |   93.33 |   96.42 |                   
+  LoginForm.tsx    |      92 |    80.95 |     100 |   95.23 | 11                
+  ...ingsPanel.tsx |   66.66 |      100 |      50 |   66.66 | 22                
+  SignupForm.tsx   |     100 |       75 |     100 |     100 | 21                
+ src/website       |   87.98 |    86.13 |   85.71 |   94.17 |                   
+  DashboardApp.tsx |   63.63 |    69.23 |   53.84 |   69.23 | 14-17             
+  InvoicePages.tsx |      86 |    77.77 |      75 |    93.1 | 32-33             
+  ...eRegister.tsx |   83.33 |    82.14 |    87.5 |     100 | 13-19,25          
+  Overview.tsx     |     100 |       50 |     100 |     100 | 12-34             
+  ...eProvider.tsx |   78.57 |    60.86 |   88.88 |   84.61 | 31-34             
+  context.ts       |   85.71 |       50 |     100 |     100 | 11                
+  model.ts         |     100 |    99.19 |     100 |     100 | 9                 
+  storage.ts       |   90.62 |       95 |   83.33 |   95.45 | 8                 
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 90.7% ( 400/441 )
+Branches     : 87.94% ( 343/390 )
+Functions    : 89.11% ( 131/147 )
+Lines        : 95.76% ( 294/307 )
+================================================================================
