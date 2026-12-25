@@ -11,6 +11,9 @@
 | Automated checks and responsive review | Complete locally; see `PROGRESS.md` |
 | Human visual and functional approval | Approved by the user — 2 December 2026 |
 | Development dependency review | Targeted remediation verified; critical cross-spawn resolved; 2 moderate findings deferred with reasons |
-| Commit, push and deployment | Await separate human approval; none performed |
+| Dashboard commit and push | Complete; remote CI passed before the privacy rewrite |
+| Privacy rewrite of local history | Complete (`8752f48`, `d92d680`); force-push approved |
+| Cloudflare Workers preparation | Complete, 25 December 2026; commit approved |
+| Deployment | Awaits separate human approval; not performed |
 
 The inherited template roadmap is archived in `review/template-roadmap.md`; its completed stages are not Meridian results.

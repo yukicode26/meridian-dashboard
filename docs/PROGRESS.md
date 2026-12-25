@@ -2,11 +2,13 @@
 
 ## Current state
 
-Approved Direction A — Meridian implemented. Technical plan approved; React Router addition authorised after compatibility checks. **Final human visual and functional approval received on 2 December 2026**, explicitly stated by the user: “The final Meridian design and functionality are approved.” No further design/function changes were requested. Local preview: **http://127.0.0.1:5174/**. No commit, push or deployment performed; those actions still require separate human approval.
+Approved Direction A — Meridian implemented. Technical plan approved; React Router addition authorised after compatibility checks. **Final human visual and functional approval received on 2 December 2026**, explicitly stated by the user: “The final Meridian design and functionality are approved.” No further design/function changes were requested. Local preview: **http://127.0.0.1:5174/**. The approved dashboard is commit `d92d680`, after `8752f48` (initial commit). Both hashes result from an approved privacy rewrite; remote CI passed for the pre-rewrite version. Not deployed.
+
+**Latest: Cloudflare Workers preparation, 25 December 2026** (section at the end). The user approved its commit and a force-push of the rewritten history; check GitHub Actions for the current CI result. Next task: separate approval to deploy, then check headers and client-side routes on the live URL. Older sections below are historical.
 
 **Latest security result:** cross-spawn updated within its existing parent range to **7.1.2**; **0 critical/high, 2 moderate development findings, 0 production findings**. All required checks and 66 browser assertions passed again. Security remediation awaits human review; see the latest section below.
 
-The original review pack is preserved byte-for-byte in `review/business-dashboard-review/`. Approved implementation decisions are in `IMPLEMENTATION_PLAN.md`. Inherited template history is archived in `review/template-progress.md` and `review/template-roadmap.md`; its historical results are not Meridian test results.
+The original review pack is preserved in `review/business-dashboard-review/`, byte-for-byte except for five redacted path keys in `preservation.json` (25 December 2026). Approved implementation decisions are in `IMPLEMENTATION_PLAN.md`. Inherited template history is archived in `review/template-progress.md` and `review/template-roadmap.md`; its historical results are not Meridian test results.
 
 ## Delivered
 
@@ -110,3 +112,16 @@ User authorised compatible targeted dependency security fixes, full re-verificat
 - CI workflow inspected again: coverage runs both logic and Storybook projects. No remote CI, commit, push or deployment. Native assistive technology, other browsers/devices, Windows and native zoom remain unverified.
 - Timing, package/source integrity, raw results and final status are recorded under `verification/security-remediation/`. This is a fresh remediation pass, separate from earlier implementation and documentation-only review. Start/finish timestamps are in its session.json; active coding versus wait time is unrecorded.
 - Technical notes: initial sandboxed metadata retrieval stalled; approved network retry succeeded. No test or quality-check failure occurred in this remediation pass. Human security acceptance is pending; existing human visual/functional acceptance is retained.
+
+## Cloudflare Workers preparation — 25 December 2026
+
+User requested deployment preparation without design changes, history rewriting, commit, push or deployment. Future commits must use the GitHub noreply address and no Co-Authored-By trailer.
+
+- **Added:** `wrangler.jsonc` (assets-only Worker, SPA fallback) and `public/_headers` (CSP and other security headers). README holds the exact deployment settings. No `src/`, package, component or story changes; no components added. Human design correction rounds: 0.
+- **Fresh checks:** lint before and after builds, TypeScript, 109 tests in 28 files, coverage 90.70/87.94/89.11/95.76%, application build and Storybook build passed. Tests, both builds and lint were rerun after the configuration was final.
+- **Fresh browser checks on the production build, CSP enforced:** the 66 existing checks passed, plus 8 temporary checks for create, edit, delete/undo, persistence, all status filters, all four sort columns in both directions, partial/full payment boundaries and theme. No external requests, console errors or CSP violations in the final 8-check run. All 10 regenerated screenshots are byte-identical to the approved files.
+- **Failure and correction:** the first CSP blocked a React Aria style; its hash was added. A one-year asset cache rule was removed because the SPA fallback could apply it to HTML served for a missing asset.
+- **Method limit:** headers and fallback were checked with a temporary local server, not Wrangler or Cloudflare. A later user-approved `npx wrangler@4.177.0 deploy --dry-run` passed (exit 0, no bindings, no upload). It accepts the configuration but does not serve the site, so headers and fallback on Cloudflare remain unverified.
+- **Privacy:** no credentials found in tracked files or by pattern scan of history. With user approval, both local commits were rewritten to use the GitHub noreply address, and 12 absolute home paths in 8 review/verification files became relative paths. Recorded file hashes, messages, names and dates are unchanged; GitHub's signature on the initial commit was lost. The user approved a lease-protected force-push to replace the remote history.
+- **Audit:** production 0; development 2 moderate packages (glob/minimatch), now with three minimatch advisories. `npm audit fix --dry-run` would change three packages but still lists both findings; not applied.
+- Session start 19:56 and final checks 19:58 Melbourne time; active time and permission prompt count unrecorded.

@@ -8,7 +8,7 @@ A fictional Northline Studio invoice workspace built with React, TypeScript, Tai
 npm run dev -- --host 127.0.0.1 --port 5174 --strictPort
 ```
 
-Open http://127.0.0.1:5174 . Use Node 24 and the lockfile (`npm ci` for a fresh clone). Local data is fictional, stored only in this browser. No account, billing API or credentials are needed. Client-side routes require an SPA fallback on future hosting; deployment is not configured here.
+Open http://127.0.0.1:5174 . Use Node 24 and the lockfile (`npm ci` for a fresh clone). Local data is fictional, stored only in this browser. No account, billing API or credentials are needed. Client-side routes use the SPA fallback configured in `wrangler.jsonc`; see [Cloudflare deployment](#cloudflare-deployment).
 
 ## Try the core flow
 
@@ -36,6 +36,25 @@ Both `npm test` and coverage run the Node logic project and existing Chromium St
 
 With the preview running, `node scripts/verify-meridian.mjs` checks the five viewport widths in both themes, page overflow, axe accessibility, chart alternatives, keyboard focus, persistence and invoice flows. It writes screenshots/results to `docs/verification/`; it uses an isolated browser context and does not alter your browser data.
 
+## Cloudflare deployment
+
+Prepared for Cloudflare Workers static assets, but not deployed. There is no Worker script, binding, secret or runtime variable.
+
+| Workers Builds setting | Value |
+| --- | --- |
+| Worker name | `meridian-dashboard` |
+| Production branch | `main` |
+| Root directory | `/` (repository root) |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler@4.177.0 deploy` |
+| Preview builds | Off |
+| Variables and secrets | None |
+| Node | 24, from `.nvmrc` |
+
+`wrangler.jsonc` publishes `dist` only and serves `index.html` for client-side routes, so unknown URLs return HTTP 200 with the in-app not-found page. Storybook and `docs/` are not deployed.
+
+`public/_headers` sets the security headers. Its CSP includes one style hash for the fixed `touch-action` rule that React Aria injects. If a `react-aria-components` update changes that rule, the browser console reports a blocked style and the hash needs updating. The CSP also blocks third-party scripts such as Cloudflare Web Analytics. The local Vite servers do not apply `_headers`.
+
 ## Architecture and documentation
 
 - `src/website/model.ts`, `seed.ts`, `storage.ts`: pure business/data modules.
@@ -56,4 +75,4 @@ Run `npm run storybook` for this checkout. The read-only Docs endpoint is http:/
 
 ## Boundaries
 
-This is a browser-only portfolio demo, with a 10,000-record validation limit and a single-tab editing model. Storage failures show a warning and preserve visit-local work; corrupt/unsupported snapshots are not overwritten until explicit reset. Undo is available for the latest draft deletion during the current visit. No shared component candidates have been promoted. No commit, push or deployment is authorised yet. Final human visual and functional approval was received on 2 December 2026. Commit, push and deployment still await separate approval. See [development dependency review](docs/DEPENDENCY_REVIEW.md) for the two remaining moderate development-package findings and the resolved cross-spawn issue.
+This is a browser-only portfolio demo, with a 10,000-record validation limit and a single-tab editing model. Storage failures show a warning and preserve visit-local work; corrupt/unsupported snapshots are not overwritten until explicit reset. Undo is available for the latest draft deletion during the current visit. No shared component candidates have been promoted. Final human visual and functional approval was received on 2 December 2026. Deployment awaits separate approval. See [development dependency review](docs/DEPENDENCY_REVIEW.md) for the two remaining moderate development-package findings and the resolved cross-spawn issue.
